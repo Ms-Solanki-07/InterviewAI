@@ -1,42 +1,5 @@
 import mongoose from 'mongoose'
 
-/**
- * - job description : string
- * - resume text : string
- * - self description : string
- * 
- * - matchScore : Number
- * 
- * - technical question : 
- *      [{
- *          question: " ", 
- *          intention: " ",
- *          answer: " "
- *      }]
- * - behavioral question : 
- *      [{
- *          question: " ", 
- *          intention: " ",
- *          answer: " "
- *      }]
- * - skill gap : 
- *      [{
- *          skill : string,
- *          severity : {
- *              type: string,
- *              enum: ["low", "mid", "high"]
- *          }
- *       }]
- * 
- * - preparation plan: 
- *      [{
- *          day: Number,
- *          focus: String,
- *          tasks: [string]
- *      }]
- * 
- */
-
 const technicalQuestionSchema = new mongoose.Schema({
     question: {
         type: String,
