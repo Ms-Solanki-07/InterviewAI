@@ -1,16 +1,16 @@
 import jwt from 'jsonwebtoken'
 import { tokenBlacklistModel } from '../models/blacklist.model.js'
 
-async function authUser(req, res, next){
+async function authUser(req, res, next) {
     const token = req.cookies.token
 
-    if(!token){
+    if (!token) {
         return res.status(401).json({
             message: "token not provided."
         })
     }
 
-    const isTokenBlacklisted = await tokenBlacklistModel.findOne({token}) 
+    const isTokenBlacklisted = await tokenBlacklistModel.findOne({ token })
 
     if (isTokenBlacklisted) {
         return res.status(401).json({
@@ -32,4 +32,4 @@ async function authUser(req, res, next){
     }
 }
 
-export {authUser}
+export { authUser }
