@@ -68,7 +68,7 @@ const preparationPlanSchema = new mongoose.Schema({
 const interviewReportSchema = new mongoose.Schema({
     jobDescription: {
         type: String,
-        required: [true, "Job Description required"]
+        required: [true, "Job Description requiredd"]
     },
     resume: {
         type: String
@@ -81,10 +81,19 @@ const interviewReportSchema = new mongoose.Schema({
         min: 0,
         max: 100
     },
-    technicalQuestion: [technicalQuestionSchema],
-    behavioralQuestion: [behavioralQuestionSchema],
-    skillGap: [skillGapSchema],
-    preparationPlan: [preparationPlanSchema]
+    technicalQuestions: [technicalQuestionSchema],
+    behavioralQuestions: [behavioralQuestionSchema],
+    skillGaps: [skillGapSchema],
+    preparationPlan: [preparationPlanSchema],
+
+    user: {
+        type: mongoose.Schema.Types.ObjectId,
+        ref: "users"
+    },
+
+    title: {
+        type: String
+    }
 }, {
     timestamps: true
 })
