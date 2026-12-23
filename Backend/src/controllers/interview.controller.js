@@ -17,6 +17,12 @@ async function generateInterviewReportController(req, res) {
             jobDescription
         })
 
+        if (!interviewReportByAI) {
+            return res.status(500).json({
+                message: "Failed to generate interview report"
+            })
+        }
+
         const interviewReport = await interviewReportModel.create({
             user: req.user.id,
             resume: resumeContent.text,
@@ -34,6 +40,39 @@ async function generateInterviewReportController(req, res) {
     }
 }
 
+async function getInterviewReportByIdController(req, res) {
+    const {interviewId} = req.params
+
+    const interviewReport = await interviewReportModel.findOne({
+        _id: interviewId,
+        user: req.user.id
+    })
+
+    if (!interviewReport) {
+        return res.status(404).json({
+            message: "Interview Report not found"
+        })
+    }
+
+    res.status(200).json({
+        message: "Interview Report fetched successfully.",
+        interviewReport
+    })
+}
+
+async function getAllInterviewReportsController(req, res) {
+    const interviewReports = await interviewReportModel.find({
+        user: req.user.id
+    }).sort({createdAt: -1}).select("-resume -selfDescription -jobDescription -__v -technicalQuestions -behavioralQuestions -skillGaps -preparationPlan")
+
+    res.status(200).json({
+        message: "Interview reports fetched successfully",
+        interviewReports
+    })
+}
+
 export {
-    generateInterviewReportController
+    generateInterviewReportController,
+    getInterviewReportByIdController, 
+    getAllInterviewReportsController
 }
