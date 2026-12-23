@@ -1,5 +1,5 @@
 import { PDFParse } from "pdf-parse"
-import { generateInterviewReport } from "../services/ai.service.js"
+import { generateInterviewReport, generateResumePdf } from "../services/ai.service.js"
 import { interviewReportModel } from "../models/interviewReport.model.js"
 
 
@@ -71,8 +71,38 @@ async function getAllInterviewReportsController(req, res) {
     })
 }
 
+async function generateResumePdfController(req, res) {
+    const {interviewReportId} = req.params
+
+    const interviewReport = await interviewReportModel.findById(interviewReportId)
+
+    if(!interviewReport){
+        return res.status(404).json({
+            message: "Interview report not found"
+        })
+    }
+
+    const {resume, selfDescription, jobDescription} = interviewReport
+
+    const pdfBuffer = await generateResumePdf({resume, selfDescription, jobDescription})
+
+    if (!pdfBuffer) {
+            return res.status(500).json({
+                message: "Failed to generate Resume PDF"
+            })
+        }
+
+    res.set({
+        "Content-Type": "application/pdf",
+        "Content-Disposition": `attachment; filename=resume_${interviewReportId}.pdf`
+    })
+
+    res.send(pdfBuffer)
+}
+
 export {
     generateInterviewReportController,
     getInterviewReportByIdController, 
-    getAllInterviewReportsController
+    getAllInterviewReportsController,
+    generateResumePdfController
 }
