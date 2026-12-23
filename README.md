@@ -1,12 +1,4 @@
 # InterviewAI
-
-![React](https://img.shields.io/badge/React-19-61DAFB?logo=react&logoColor=white)
-![Vite](https://img.shields.io/badge/Vite-8-646CFF?logo=vite&logoColor=white)
-![Node.js](https://img.shields.io/badge/Node.js-Backend-339933?logo=nodedotjs&logoColor=white)
-![Express](https://img.shields.io/badge/Express-5-000000?logo=express&logoColor=white)
-![MongoDB](https://img.shields.io/badge/MongoDB-Database-47A248?logo=mongodb&logoColor=white)
-![Google Gemini](https://img.shields.io/badge/Google-Gemini-4285F4?logo=googlegemini&logoColor=white)
-
 InterviewAI is a full-stack interview preparation application that uses Google Gemini to turn a candidate's resume or profile description and a target job description into a personalized interview report.
 
 The application helps candidates understand role fit, identify skill gaps, practice likely technical and behavioral questions, follow a day-wise preparation plan, and generate a tailored, ATS-friendly resume PDF.
@@ -20,11 +12,8 @@ The application helps candidates understand role fit, identify skill gaps, pract
 - [Prerequisites](#prerequisites)
 - [Installation and Setup](#installation-and-setup)
 - [Environment Variables](#environment-variables)
-- [Running the Application](#running-the-application)
 - [Usage Guide](#usage-guide)
 - [API Documentation](#api-documentation)
-- [Screenshots and Demo](#screenshots-and-demo)
-- [Available Scripts](#available-scripts)
 - [Data Models](#data-models)
 - [Security and Configuration Notes](#security-and-configuration-notes)
 - [Limitations](#limitations)
@@ -220,23 +209,6 @@ GOOGLE_GENAI_API_KEY=
 
 No environment variables are currently read by the frontend. The API URL and CORS origin are hardcoded for local development.
 
-## Running the Application
-
-Start MongoDB and run both terminals:
-
-```bash
-# Terminal 1
-cd Backend
-npm run dev
-```
-
-```bash
-# Terminal 2
-cd Frontend
-npm run dev
-```
-
-Open `http://localhost:5173` in a browser.
 
 ## Usage Guide
 
@@ -474,51 +446,6 @@ Content-Disposition: attachment; filename="resume_<interviewReportId>.pdf"
 
 Returns `404 Not Found` when the report does not exist and `500` if resume PDF generation fails.
 
-### Common Authentication Errors
-
-| Status | Response |
-|---|---|
-| `401` | `{ "message": "token not provided." }` |
-| `401` | `{ "message": "Token Invalid" }` |
-| `401` | `{ "message": "Invalid token" }` |
-
-## Screenshots and Demo
-
-Screenshots and a hosted demo have not been included in the repository.
-
-Add application screenshots here after capturing the running interface:
-
-```md
-![Login](./screenshots/login.png)
-![Dashboard](./screenshots/dashboard.png)
-![Interview Report](./screenshots/interview-report.png)
-![PDF Download](./screenshots/resume-pdf.png)
-```
-
-Live demo URL: **Not provided**
-
-## Available Scripts
-
-### Backend
-
-Run from `Backend/`:
-
-| Command | Description |
-|---|---|
-| `npm run dev` | Starts `server.js` with Nodemon through `npx nodemon` |
-
-The backend package does not currently define a separate production start script or test script.
-
-### Frontend
-
-Run from `Frontend/`:
-
-| Command | Description |
-|---|---|
-| `npm run dev` | Starts the Vite development server |
-| `npm run build` | Creates a production build in `Frontend/dist/` |
-| `npm run lint` | Runs ESLint |
-| `npm run preview` | Serves the built frontend locally |
 
 ## Data Models
 
