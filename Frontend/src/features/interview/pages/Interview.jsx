@@ -1,6 +1,7 @@
 import { useState } from 'react'
 import '../style/interview.scss'
 import { useInterview } from '../hooks/useInterview.js'
+import { useParams } from 'react-router'
 
 
 const NAV_ITEMS = [
@@ -58,12 +59,12 @@ const RoadMapDay = ({ day }) => (
 const Interview = () => {
     const [ activeNav, setActiveNav ] = useState('technical')
     const { report, loading, getResumePdf } = useInterview()
-
+    const { interviewId } = useParams()
 
     if (loading || !report) {
         return (
             <main className='loading-screen'>
-                <h1>Loading your interview plan...</h1>
+                <h1>Loading...</h1>
             </main>
         )
     }
