@@ -1,9 +1,8 @@
 import dotenv from "dotenv";
-dotenv.config();
 import { GoogleGenAI } from "@google/genai";
 import z from "zod";
-import zodToJsonSchema from "zod-to-json-schema";
 
+dotenv.config()
 const ai = new GoogleGenAI({
     apiKey: process.env.GOOGLE_GENAI_API_KEY
 });
@@ -50,12 +49,12 @@ export async function generateInterviewReport({ resume, selfDescription, jobDesc
             model: "gemini-3.5-flash-lite",
             contents: prompt,
             config: {
-                mime_type: 'application/json',
-                responseSchema: zodToJsonSchema(interviewReportSchema)
+                responseMimeType: 'application/json',
+                responseSchema: z.toJSONSchema(interviewReportSchema)
             }
         })
 
-        return JSON.parse(response.text);
+        return interviewReportSchema.parse(JSON.parse(response.text));
     } catch (error) {
         console.log(error)
     }
