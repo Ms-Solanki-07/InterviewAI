@@ -1,9 +1,7 @@
-import dotenv from "dotenv";
 import { GoogleGenAI } from "@google/genai";
 import z from "zod";
 import puppeteer from 'puppeteer'
 
-dotenv.config()
 const ai = new GoogleGenAI({
     apiKey: process.env.GOOGLE_GENAI_API_KEY
 });
